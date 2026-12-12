@@ -73,6 +73,9 @@ func NewShardedWithSize[K comparable, V any](shards, capacity, size uint32,
 	if size < capacity {
 		return nil, fmt.Errorf("size (%d) is smaller than capacity (%d)", size, capacity)
 	}
+	if hash == nil {
+		return nil, errors.New("hash function must be set")
+	}
 
 	if size < 1<<31 {
 		size = nextPowerOfTwo(size) // next power of 2 so the LRUs can avoid costly divisions
