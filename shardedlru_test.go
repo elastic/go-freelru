@@ -9,6 +9,15 @@ import (
 	"time"
 )
 
+func TestShardedConstructorsRejectNilHash(t *testing.T) {
+	if _, err := NewSharded[int, int](1, nil); err == nil {
+		t.Error("NewSharded accepted a nil hash function")
+	}
+	if _, err := NewShardedWithSize[int, int](1, 1, 1, nil); err == nil {
+		t.Error("NewShardedWithSize accepted a nil hash function")
+	}
+}
+
 // TestShardedRaceCondition tests that the sharded LRU is safe to use concurrently.
 // Test with 'go test . -race'.
 func TestShardedRaceCondition(t *testing.T) {
